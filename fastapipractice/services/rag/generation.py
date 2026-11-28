@@ -7,6 +7,8 @@ from langchain_openai import ChatOpenAI
 from schemas.rag import RagAnswer, RagTurn
 from services.rag.retrieval import retrieve_documents
 
+from langsmith import traceable
+
 
 llm = ChatOpenAI(
     model="gpt-4o-mini",
@@ -77,7 +79,7 @@ def make_sources(documents):
         for i, doc in enumerate(documents, start=1)
     ]
 
-
+@traceable(name="prepare_documents", run_type="chain")
 async def prepare_documents(
     question: str,
     history: list[RagTurn],
@@ -105,6 +107,7 @@ async def prepare_documents(
     return documents, history_text
 
 
+@traceable(name="rag_chat", run_type="chain")
 async def ask_async(
     question: str,
     history: list[RagTurn],

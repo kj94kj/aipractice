@@ -1,5 +1,6 @@
 from langchain_classic.retrievers import EnsembleRetriever
 
+from langsmith import traceable
 from services.rag.vector_store import get_vector_store
 from services.rag.bm25_retriever import bm25_retriever
 
@@ -43,6 +44,7 @@ mmr_retriever = vector_store.as_retriever(
 )
 
 # 검색 방식 선택
+@traceable(name="retrieve_documents", run_type="retriever")
 def retrieve_documents(
     question: str,
     mode: str = "hybrid",
