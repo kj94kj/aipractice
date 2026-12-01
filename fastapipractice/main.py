@@ -11,6 +11,7 @@ from routers.external import router as external_router
 from routers.llm import router as llm_router
 from routers.langchain_chat import router as langchain_router
 from routers import rag
+from routers import rag_local
 
 
 @asynccontextmanager
@@ -29,3 +30,4 @@ app.include_router(external_router)
 app.include_router(llm_router)
 app.include_router(langchain_router)
 app.include_router(rag.router)
+app.include_router(rag_local.router)
