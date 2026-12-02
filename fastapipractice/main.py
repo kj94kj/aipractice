@@ -12,6 +12,7 @@ from routers.llm import router as llm_router
 from routers.langchain_chat import router as langchain_router
 from routers import rag
 from routers import rag_local
+from routers import agentic_rag
 
 
 @asynccontextmanager
@@ -31,3 +32,4 @@ app.include_router(llm_router)
 app.include_router(langchain_router)
 app.include_router(rag.router)
 app.include_router(rag_local.router)
+app.include_router(agentic_rag.router)
